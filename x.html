@@ -20,7 +20,7 @@ p,li{line-height:1.7em;letter-spacing:0.15em;}
 #menu{
   position:fixed;z-index:2;right:6px;top:6px;overflow:auto;
   width:36px;height:36px;padding:4px;background:#cff9;
-  transition:0.4s;border-radius:18px;backdrop-filter:blur(4px);
+  transition:0.3s;border-radius:18px;backdrop-filter:blur(4px);
   >a{
     display:block;width:112px;padding:4px;opacity:0;transition:0.3s;
     font-size:1rem;color:#224;text-wrap:nowrap;text-decoration:none;
@@ -33,7 +33,7 @@ p,li{line-height:1.7em;letter-spacing:0.15em;}
 }
 body>button{
   position:fixed;z-index:2;top:6px;right:6px;
-  width:36px;height:36px;border:none;transition:0.2s;
+  width:36px;height:36px;border:none;transition:0.3s;
   background:none;padding:8px;pointer-events:all;
   >svg{fill:none;stroke:#36c;stroke-linecap:round;stroke-width:2;}
 }
@@ -87,10 +87,7 @@ main{
   padding:60px 12px;
   >*{margin:12px 0;}
   a{color:#ff6;text-decoration-style:dotted;}
-  h1{
-    position:relative;padding:60px 12px;
-    margin-top:60px;font-size:6rem;text-align:center;
-  }
+  h1{position:relative;padding:60px 12px;margin-top:60px;font-size:6rem;text-align:center;}
   h1::before{
     position:absolute;display:block;content:'';
     top:0;left:20px;right:20px;border-top:8px dotted #59d;
@@ -122,7 +119,6 @@ main{
     }
   }
 }
-pre{display:none;}
 </style></head>
 <body>
 <div id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
