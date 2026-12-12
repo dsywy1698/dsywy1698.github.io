@@ -55,7 +55,7 @@ nav{position:fixed;z-index:3;user-select:none;}
 }
 nav::before,nav::after{
   position:fixed;top:0;z-index:-1;display:block;
-  width:100%;content:'';backdrop-filter:blur(0.7px);
+  width:100%;content:'';backdrop-filter:blur(0.8px);
   background:linear-gradient(to bottom,#0000001b,#00000007,#0000);
   mask-image:linear-gradient(to bottom,#000,#000,#0000);
 }
@@ -242,8 +242,8 @@ article.timeline{
     border-radius:20px;background:#80808030;
   }
   dd{
-    position:relative;padding:4px 12px;margin:12px 28px;
-    background:linear-gradient(to right,#80808020,#0000);
+    position:relative;padding:4px 12px;margin:12px 12px 12px 28px;
+    background:#80808020;
     color:hsl(from var(--secondary) h 20 calc(50 - 30 * var(--seed)));
     border-radius:16px;
   }
@@ -507,13 +507,13 @@ footer{
 </nav>
 <div id="root">
   <main id="HOME" data-title="首页">
-  <div style="padding:20px;text-align:center"><h1>页面开发中</h1><p>此页面为首页，请上传文案后继续</p></div>
+  <div style="padding:40px 20px;text-align:center"><h1>页面开发中</h1><p>此页面为首页，上传文案后继续</p></div>
   <hr>
-  <p>页面仍在开发中，部分功能可能变动。</p>
+  <p>页面开发中，部分功能可能变动。</p>
   <p>旧版浏览器不兼容部分功能，在手机端浏览效果最佳。</p>
   <p>点击最上方回顶部，点击最下方回底部。</p>
-  <p>网站不储存文案，均需要自行上传。文案为纯文本文件，可直接阅读。</p>
-  <p>只支持上传单个文件，新文件将覆盖旧文件。清除浏览数据、更换或重装浏览器后，数据将被清除。</p>
+  <p>网站无文案，均需要自行上传。</p>
+  <p>清除浏览数据、更换或重装浏览器后，数据将被清除。</p>
   </main>
 </div>
 <footer><h1>页面到底了！</h1></footer>
@@ -625,8 +625,8 @@ function release(str){
 function parseInlineA(str){
   str=str.replace(/\[([^\]]*)\]\(([^)]*)\)/g,'<a href="$2">$1</a>');
   str=str.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  str=str.replace(/\*（(.*?)\）\*/g,'<small>（$1）</small>');
   str=str.replace(/\*(.*?)\*/g,'<em>$1</em>');
-  str=str.replace(/\$(.*?)\$/g,'<small>$1</small>');
   return str;
 }
 function parseInlineB(str){
