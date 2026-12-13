@@ -625,7 +625,7 @@ function release(str){
 function parseInlineA(str){
   str=str.replace(/\[([^\]]*)\]\(([^)]*)\)/g,'<a href="$2">$1</a>');
   str=str.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
-  str=str.replace(/\*（(.*?)\）\*/g,'<small>（$1）</small>');
+  str=str.replace(/\$(.*?)\$/g,'<small>（$1）</small>');
   str=str.replace(/\*(.*?)\*/g,'<em>$1</em>');
   return str;
 }
@@ -1083,13 +1083,7 @@ function replaceElement(){
     const parent=audio.parentNode;
     let seeking=false;
     const okay=()=>isFinite(audio.duration)&&audio.duration>0;
-    btn.addEventListener('click',()=>{
-      if(audio.paused){
-        const pr=audio.play();
-        if(pr&&typeof pr.catch==='function')pr.catch(e=>{});
-      }
-      else{audio.pause();}
-    });
+    btn.addEventListener('click',()=>{audio.paused?audio.play():audio.pause();});
     audio.addEventListener('timeupdate',()=>{
       if(seeking||!okay())return;
       progress.value=(audio.currentTime/audio.duration)*100;
