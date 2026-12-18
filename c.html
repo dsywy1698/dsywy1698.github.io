@@ -625,7 +625,7 @@ function release(str){
 function parseInlineA(str){
   str=str.replace(/\[([^\]]*)\]\(([^)]*)\)/g,'<a href="$2">$1</a>');
   str=str.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
-  str=str.replace(/\$(.*?)\$/g,'<small>（$1）</small>');
+  str=str.replace(/\$(.*?)\$/g,'<small>$1</small>');
   str=str.replace(/\*(.*?)\*/g,'<em>$1</em>');
   return str;
 }
