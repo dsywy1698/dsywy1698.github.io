@@ -635,17 +635,6 @@ function parseInlineB(str){
   str=str.replace(/\(([^)]*)\)/g,'<b>$1</b>');
   return str;
 }
-const BLOCK_RE=new RegExp([
-  '(?<article>(?:^(?: {2})+\\S[^\\n]*\\n?)+)',
-  '(?<list>(?:^ ?(?:[-+]|\\d+\\.) [^\\n]*\\n?)+)',
-  '(?<dl>(?:(?:^(?!(?: |: |> |=|#{1,6} |!\\[|\\||---|- |\\+ |\\d+\\. ))[^\\n]+\\n)?(?:^: [^\\n]*\\n?)+)+)',
-  '(?<img>^!\\[([^\\]]*)\\]\\(([^)]*)\\)$)',
-  '(?<hr>^---$)',
-  '(?<h>^(#{1,6}) [^\\n]*$)',
-  '(?<quote>^> [^\\n]*$)',
-  '(?<code>^= [^\\n]*$)',
-  '(?<p>^(?!<)(?!.*\\u0000)(?!\\s*$)[^\\n]+$)'
-].join('|'),'gm');
 function isTableBlock(str){
   const lines=str.split('\n').filter(l=>l.trim()!=='');
   if(!lines.length)return false;
@@ -727,7 +716,6 @@ function parseArticle(str){
   const inner=str.replace(/^ {2}/gm,'');
   if(inner.match(/^外号(?:\r?\n[\s\S]*)?$/))cls='nick';
   if(inner.match(/^时间轴(?:\r?\n[\s\S]*)?$/))cls='timeline';
-  if(inner.match(/^---$/m))cls='content';
   const html=isTableBlock(inner)?parseTable(inner):parseContentA(inner,true);
   return `<article${cls?` class="${cls}"`:''}>${html}</article>`;
 }
@@ -753,6 +741,17 @@ function parseList(str){
   };
   return render(root.children);
 }
+const BLOCK_RE=new RegExp([
+  '(?<article>(?:^(?: {2})+\\S[^\\n]*\\n?)+)',
+  '(?<list>(?:^ ?(?:[-+]|\\d+\\.) [^\\n]*\\n?)+)',
+  '(?<dl>(?:(?:^(?!(?: |: |> |=|#{1,6} |!\\[|\\||---|- |\\+ |\\d+\\. ))[^\\n]+\\n)?(?:^: [^\\n]*\\n?)+)+)',
+  '(?<img>^!\\[([^\\]]*)\\]\\(([^)]*)\\)$)',
+  '(?<hr>^---$)',
+  '(?<h>^(#{1,6}) [^\\n]*$)',
+  '(?<quote>^> [^\\n]*$)',
+  '(?<code>^= [^\\n]*$)',
+  '(?<p>^(?!<)(?!.*\\u0000)(?!\\s*$)[^\\n]+$)'
+].join('|'),'gm');
 function parseContentA(str,insideArticle){
   const inline=parseInlineA;
   const html=str.replace(BLOCK_RE,(m,...a)=>{
@@ -794,11 +793,10 @@ function parseContentB(str){
     return `<p${at}>${inline(text.trim())}</p>`;
   }).replace(/\n+/g,'');
 }
-const PAGE_HEAD=/^#[ \t]+(.*?)[ \t]*\{([^}]*)\}[ \t]*$/m;
 function parseDocument(text){
   STASH=[];
   text=text.replace(/\r\n?/g,'\n');
-  const parts=text.split(PAGE_HEAD);
+  const parts=text.split(/^#[ \t]+(.*?)[ \t]*\{([^}]*)\}[ \t]*$/m);
   const pages=[];
   for(let k=1;k+2<parts.length;k+=3){
     const title=parts[k].trim();
@@ -906,13 +904,12 @@ function generateMenu(){
 //===目录生成===
 function generateContents(){
   document.querySelectorAll('main').forEach(main=>{
-    const container=main.querySelector('.content');
-    if(!container)return;
-    container.querySelectorAll(':scope>dl[data-generated]').forEach(dl=>dl.remove());
     const pageId=main.id;
     if(pageId==='HOME')return;
     const pageInfo=pageData.find(p=>p.id===pageId);
     if(!pageInfo||pageInfo.structure.length===0)return;
+    const firstH2=main.querySelector(':scope>h2');
+    if(!firstH2)return;
     const tags={h2:'dt',h3:'dd',h4:'span'};
     const htmlParts=pageInfo.structure.reduce((parts,item)=>{
       const tag=tags[item.element];
@@ -920,10 +917,12 @@ function generateContents(){
       return parts;
     },[]);
     if(htmlParts.length>0){
+      const article=document.createElement('article');
+      article.className='content';
       const dl=document.createElement('dl');
-      dl.dataset.generated='1';
       dl.innerHTML=htmlParts.join('');
-      container.appendChild(dl);
+      article.appendChild(dl);
+      main.insertBefore(article,firstH2);
     }
   });
 }
@@ -1038,8 +1037,7 @@ function filterEventContent(){
     const show=!(hotMode&&!p.hasAttribute('data-hot'))&&!(kw&&!p.textContent.toLowerCase().includes(kw));
     p.style.display=show?'':'none';
   });
-  let h2=null,h2HasVisible=false;
-  let time=null,timeHasVisible=false;
+  let h2=null,h2HasVisible=false,time=null,timeHasVisible=false;
   const closeTime=()=>{
     if(time)time.style.display=timeHasVisible?'':'none';
     time=null;timeHasVisible=false;
