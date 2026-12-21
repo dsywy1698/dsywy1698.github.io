@@ -38,13 +38,14 @@ body{
 
 ::selection{background:hsl(from var(--primary) h s l / 0.6);}
 code,var,button,input{font-family:inherit;}
-p,dt,dd,li,small,code,b{line-height:1.7;letter-spacing:0.125em;}
+p,dt,dd,li,small,code,b{line-height:1.75;letter-spacing:0.11em;}
 td{line-height:1.4em;letter-spacing:0.12em;}
 svg{letter-spacing:initial;line-height:initial;}
 button,input{border:none;transition:opacity 0.2s;}
 input:focus{outline:none;}
 input::placeholder{color:hsl(from currentColor h 10 l / 0.4);}
 button:disabled{opacity:0.6;}
+button:focus-visible{outline:4px solid hsl(from var(--primary) h s l / 0.6);outline-offset:2px;}
 button>svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;}
 
 nav{position:fixed;z-index:3;user-select:none;}
@@ -65,15 +66,16 @@ nav::after{height:60px;}
 nav>button{
   position:fixed;top:6px;width:36px;height:36px;border-radius:18px;
   color:hsl(from var(--primary) h 20 calc(50 - 10 * var(--seed)));
-  background:hsl(from var(--primary) h s l / 0.6);
+  background:hsl(from var(--primary) h calc(s * 0.7) calc(50 + 15 * var(--seed)) / 0.6);
   backdrop-filter:blur(6px);padding:7px;
 }
 @keyframes progress{from{stroke-dashoffset:100;}to{stroke-dashoffset:0;}}
 #n-home{background:none;left:6px;backdrop-filter:none;padding:0;}
 #n-home>svg>path{
-  stroke:var(--primary);animation-timeline:scroll(root block);
+  stroke:hsl(from var(--primary) h calc(s * 0.5) l);
+  animation-timeline:scroll(root block);
   animation-name:progress;animation-timing-function:linear;
-  stroke-width:4;stroke-dasharray:100;stroke-dashoffset:100;
+  stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;
 }
 #n-setting{right:6px;}
 #n-menu{right:48px;}
@@ -90,27 +92,31 @@ nav>button{
 }
 #menu,#setting{
   position:fixed;right:6px;top:48px;
-  background:hsl(from var(--primary) h s calc(l + 5 * var(--seed)) / 0.6);
-  border-radius:16px;backdrop-filter:blur(4px);
+  background:hsl(from var(--primary) h calc(s * 0.7) calc(50 + 15 * var(--seed)) / 0.6);
+  border-radius:16px;backdrop-filter:blur(8px);
   opacity:0;pointer-events:none;transform:scale(0.2);
-  transition:opacity 0.4s,transform 0.4s cubic-bezier(0.4,0.4,0.2,1.1);
+  transition:opacity 0.3s,transform 0.5s cubic-bezier(0.32,1.28,0.5,1);
   &.show{opacity:1;transform:scale(1);pointer-events:all;}
 }
 #menu{
   display:flex;width:260px;height:320px;
   transform-origin:calc(100% - 56px) 0%;
-  >div{overflow-y:auto!important;height:100%;}
+  >div{
+    overflow-y:auto!important;height:100%;
+    mask-image:linear-gradient(to left,#0000,#000 12px);
+  }
   >div>button{
     display:block;width:100%;margin:2px 0;overflow:hidden;
     text-align:left;text-wrap:nowrap;background:none;
   }
   >div:nth-of-type(1){
-    width:140px;padding:4px 0;background:#80808010;border-radius:16px;
+    width:140px;padding:4px 0;
     >button{padding:4px 16px;font-size:1.125rem;}
     >button.active{display:none;}
   }
   >div:nth-of-type(2){
     overflow:hidden;width:100%;padding:4px;white-space:nowrap;
+    border-left:2px solid hsl(from var(--primary) h calc(s * 0.5) calc(50 + 35 * var(--seed)) / 0.2);
     >button{font-size:1rem;padding:6px 12px;}
     >p{margin:2px;padding-left:12px;font-size:0.875rem;opacity:0.7;}
   }
@@ -122,8 +128,8 @@ nav>button{
   >div{display:flex;justify-content:space-between;align-items:center;gap:4px;}
   >div>p{width:3em;margin:0 auto 0 0;line-height:32px;}
   input[type="radio"]{
-    appearance:none;width:20px;height:24px;border-radius:10px;opacity:0.4;
-    &:checked{opacity:1;outline:2px dotted hsl(from var(--primary) h s l / 0.5);}
+    appearance:none;width:20px;height:24px;border-radius:10px;
+    &:checked{outline:2px solid hsl(from var(--primary) h s 50 / 0.3);}
   }
   button{
     width:32px;height:32px;border-radius:16px;padding:7px;
@@ -179,8 +185,8 @@ main>h4{
   margin:8px 4px 12px 4px;font-size:1.125rem;
   color:hsl(from var(--theme) h 20 calc(50 - 20 * var(--seed)));
   &::after{
-    position:absolute;content:'';
-    left:-4px;top:1.5ex;right:-4px;
+    z-index:-1;position:absolute;content:'';
+    left:-4px;top:1.3ex;right:-4px;
     height:12px;border-radius:6px;
     background:hsl(from var(--theme) h 40 50 / 0.2);
   }
@@ -198,8 +204,8 @@ em{
 }
 small{opacity:0.7;}
 hr{
-  margin:25px;padding:1px;border:0;border-radius:1px;
-  background:hsl(from var(--theme) h 50 50 / 0.3);
+  margin:28px auto;width:80%;padding:1px;border:0;border-radius:1px;
+  background:hsl(from var(--theme) h 50 50 / 0.2);
 }
 ul,ol{
   margin:8px 0 8px 2em;
@@ -296,7 +302,7 @@ article.content{
   color:hsl(from var(--theme) h 20 calc(50 - 35 * var(--seed)));
   >hr{display:none;}
   &::before{
-    display:block;content:"本文目录";margin:8px;
+    display:block;content:"本节目录";margin:8px;
     font-size:1.375rem;font-weight:bold;opacity:0.7;
   }
   dt{
@@ -308,17 +314,21 @@ article.content{
     color:hsl(from var(--theme) h 20 calc(50 - 25 * var(--seed)));
   }
   span{
-    display:inline-block;margin:4px;padding:0 10px;
-    font-size:0.875rem;line-height:24px;
-    text-wrap:nowrap;border-radius:12px;
-    background:hsl(from var(--theme) h s l / 0.1);
-    color:hsl(from var(--theme) h 20 calc(50 - 20 * var(--seed)));
+    position:relative;display:inline-block;margin:2px;padding:0 10px;
+    font-size:0.875rem;line-height:24px;text-wrap:nowrap;
+    color:hsl(from var(--theme) h calc(s * 0.4) calc(50 - 15 * var(--seed)));
+  }
+  span:has(+span)::after{
+    position:absolute;display:block;content:'';
+    width:1px;top:6px;bottom:6px;right:-2px;
+    border-radius:1px;transform:rotate(26deg);
+    background:hsl(from var(--theme) h s l / 0.6);
   }
 }
 
 q{
   position:relative;display:block;margin:12px 0;padding:4px 16px;
-  color:hsl(from var(--secondary) h 25 calc(50 - 20 * var(--seed)));
+  color:hsl(from var(--secondary) h 15 calc(50 - 20 * var(--seed)));
   font-size:1.375rem;font-weight:500;letter-spacing:0.05em;
   &::before{
     position:absolute;content:'';
@@ -429,6 +439,7 @@ code{
 footer{
   padding:100px 32px 56px 32px;color:#fffa;
   background:linear-gradient(#0000,#0008);
+  >p{font-weight:bold;font-size:1.75rem;}
 }
 
 #EVENT{
@@ -516,7 +527,7 @@ footer{
   <p>清除浏览数据、更换或重装浏览器后，数据将被清除。</p>
   </main>
 </div>
-<footer><h1>页面到底了！</h1></footer>
+<footer><p>页面到底了！</p></footer>
 <script>
 //===IndexedDB===
 const DB_NAME='AppDB';
